@@ -849,7 +849,9 @@ export const GeneratorModal: React.FC<GeneratorModalProps> = ({
 
   // Step 7: Prompt tweaking & expanded aspect ratio (auto-assembled dynamically from each click)
   const [prompt, setPrompt] = useState<string>('');
-  const [aspectRatio, setAspectRatio] = useState<string>('4:5');
+  const [aspectRatio, setAspectRatio] = useState<string>(() =>
+  window.matchMedia('(min-width: 1024px)').matches ? '16:9' : '9:16'
+);
 
   // Track manual prompt editing
   const [isPromptCustomized, setIsPromptCustomized] = useState(false);
