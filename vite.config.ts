@@ -1,9 +1,8 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 import clientErrorLogger from 'vite-plugin-client-error-logger';
-import { createHtmlPlugin } from 'vite-plugin-html';
 import { reactFiberSource } from 'vite-plugin-react-fiber-source';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
@@ -20,19 +19,6 @@ export default defineConfig(({ command, mode }) => {
       reactFiberSource(), // Must be used before react() to inject source into _debugInfo.
       react(),
       clientErrorLogger(),
-      createHtmlPlugin({
-        inject: {
-          tags: [
-            {
-              tag: 'script',
-              attrs: {
-                src: `https://cdn.wegic.ai/assets/onepage/overwrite/sandbox-scripts/sandbox-script-manager.js?_ts=${Date.now()}`,
-              },
-              injectTo: 'body',
-            },
-          ],
-        },
-      }),
     ],
     resolve: {
       alias: {
@@ -58,7 +44,7 @@ export default defineConfig(({ command, mode }) => {
       host: '0.0.0.0',
       port: 3000,
       strictPort: true,
-      allowedHosts: true, // 允许所有主机访问（E2B 动态域名）
+      allowedHosts: true,
     },
   };
 });
