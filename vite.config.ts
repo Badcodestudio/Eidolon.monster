@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import clientErrorLogger from 'vite-plugin-client-error-logger';
 import { reactFiberSource } from 'vite-plugin-react-fiber-source';
 
