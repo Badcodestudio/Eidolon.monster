@@ -6,6 +6,6 @@ Allow: /*.png
 Allow: /*.jpg
 Allow: /*.webp
 Allow: /*.svg
+Disallow: /admin
 
-# Sitemap marker for production deployment pipeline
-Sitemap: __WEGIC_DEPLOYMENT_ORIGIN__/sitemap.xml
+Sitemap: https://eidolon.monster/sitemap.xml
