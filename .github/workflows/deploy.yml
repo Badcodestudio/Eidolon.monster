@@ -33,7 +33,7 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       # SPA fallback so /create, /gallery etc. work on refresh
-      - run: cp dist/index.html dist/404.html
+      - run: for r in create history gallery 3d-models pricing about docs legal; do cp dist/index.html "dist/$r.html"; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
