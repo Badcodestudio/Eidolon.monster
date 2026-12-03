@@ -55,7 +55,7 @@ export default function HomePage() {
       <section
         className="relative min-h-[780px] lg:min-h-[920px] w-full flex items-center bg-cover bg-right sm:bg-center border-b border-white/5"
         style={{
-          backgroundImage: `url('https://cdn.wegic.ai/assets/onepage/agent/reference-assets/hero-snake-woman-01M5RH296C6CMEQ316RRPPNZFX-enhanced.png')`,
+          backgroundImage: `url('https://wdlsiufvaoefbapctusf.supabase.co/storage/v1/object/public/creations/site/hero-snake-woman.png')`,
           backgroundPosition: 'calc(50% + 140px) center',
           backgroundRepeat: 'no-repeat',
         }}
@@ -368,7 +368,7 @@ export default function HomePage() {
         <div
           className="relative rounded-2xl overflow-hidden border border-white/10 p-8 sm:p-14 flex flex-col md:flex-row items-center justify-between gap-8 bg-cover bg-center shadow-2xl"
           style={{
-            backgroundImage: `url('https://cdn.wegic.ai/assets/onepage/agent/reference-assets/cta-banner-background-01M5RH296GTTA14D9Z2T6XBM7X-enhanced.png')`,
+            backgroundImage: `url('https://wdlsiufvaoefbapctusf.supabase.co/storage/v1/object/public/creations/site/cta-banner.png')`,
           }}
         >
           {/* Dark gradient veil */}
