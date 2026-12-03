@@ -14,12 +14,11 @@ Things noted for later (kept here so session resets don't lose them).
 - Public 3D gallery (everyone's models). Needs Tripo's permission first. Today "Your 3D Models" is private to each person.
 - Gallery preview as a real turntable (short spinning clip or sprite) instead of a still picture. The Spin button covers it for now, one model at a time.
 - Male clothing options for the generator (notes below).
-- Dead buttons: audit every button and fix or remove the ones that go nowhere.
+- Dead buttons: audit every button and fix or remove the ones that go nowhere. Known: footer Careers and News links; footer social icons point at the sites' homepages (need real profile links).
 - Roster review: go through the character list for trademark/copyright-sensitive names.
-- Community gallery and history still live in browser storage; move to the database.
-- Remove the third-party Wegic script from vite.config.ts.
 - Admin Overview text still says payments are not connected; update it.
 - If fal's safety checker flags a lot of normal prompts, tune the prompt wording per style (e.g. no "photorealistic" with Cartoon/Anime). Flags are logged as engine_safety and add no strike.
+- deploy.yml: add one line so main pages (/pricing, /gallery, ...) answer HTTP 200 for crawlers instead of the 404.html fallback (needs a manual edit; the connector can't change workflow files).
 
 ## Male clothing notes (from the user, pasted as written; first pack's heading was cut off)
 
