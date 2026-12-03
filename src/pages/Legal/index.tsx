@@ -2,17 +2,18 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { FileText, Lock, ShieldCheck, CreditCard, Scale } from 'lucide-react';
+import { FileText, Lock, ShieldCheck, CreditCard, Scale, Award } from 'lucide-react';
 import { TERMS_VERSION, TERMS_DATE, CONTACT_EMAIL, OPERATOR } from '@/lib/legal';
 
 // DRAFT NOTE FOR THE OWNER: these texts are a careful first draft written from the fal.ai and Tripo terms.
 // Have a lawyer review them before you take real payments. Edit the constants in src/lib/legal.ts.
 
 type Section = { title: string; body: string[] };
-type Tab = 'terms' | 'aup' | 'privacy' | 'billing';
+type Tab = 'terms' | 'licence' | 'aup' | 'privacy' | 'billing';
 
 const TABS: { id: Tab; label: string; icon: typeof FileText }[] = [
   { id: 'terms', label: 'Terms of Service', icon: FileText },
+  { id: 'licence', label: 'Licence & Ownership', icon: Award },
   { id: 'aup', label: 'Acceptable Use & 18+', icon: ShieldCheck },
   { id: 'privacy', label: 'Privacy Policy', icon: Lock },
   { id: 'billing', label: 'Billing & Refunds', icon: CreditCard },
@@ -43,7 +44,7 @@ const CONTENT: Record<Tab, { heading: string; sections: Section[] }> = {
       {
         title: '4. What you create',
         body: [
-          'You keep the rights you have in your own prompts. Subject to these Terms and to the rights of others, you may use the images and 3D models you create, including commercially, if you have a paid plan.',
+          'You keep the rights you have in your own prompts. Subject to these Terms and to the rights of others, you may use the images you create, including commercially, if you have a paid plan. 3D models are made by our 3D provider, Tripo, and their use is covered by Tripo\'s licence terms. See the Licence & Ownership page for the details.',
           'AI output can be similar or identical across users, may contain mistakes, and is not guaranteed to be original or free of third-party rights. We give no promise of exclusivity, originality or non-infringement. You are responsible for how you use what you create.',
           'You give us a limited licence to store and process your prompts and creations so we can run the service, show them to you, keep them safe and review them for safety. If you choose to publish a creation to the community gallery, you also allow us to display it there.',
         ],
@@ -81,6 +82,58 @@ const CONTENT: Record<Tab, { heading: string; sections: Section[] }> = {
         ],
       },
       { title: '10. Contact', body: [`Questions or reports: ${CONTACT_EMAIL}`] },
+    ],
+  },
+  licence: {
+    heading: 'Licence & Ownership',
+    sections: [
+      {
+        title: 'The short version',
+        body: [
+          'On a paid plan, the images you make with Eidolon are yours to use, including commercially: games, books, products, client work. Your prompts are yours too. 3D models follow the licence of our 3D provider, Tripo (see below).',
+        ],
+      },
+      {
+        title: 'Your prompts',
+        body: [
+          'You keep every right you have in the prompts you write. We only store and process them to run the service, as set out in the Terms and the Privacy Policy.',
+        ],
+      },
+      {
+        title: 'Your images',
+        body: [
+          'We do not claim ownership of the images you create. Subject to the Terms and to the rights of others, you may use them for any lawful purpose, including commercially, when you made them on a paid plan.',
+          'Images you made while on a paid plan stay usable by you after you cancel or if your plan ends.',
+          'Free accounts can browse the gallery but cannot create, so there is nothing to license on a free account.',
+        ],
+      },
+      {
+        title: 'Your 3D models',
+        body: [
+          'Eidolon builds 3D models with Tripo. What you may do with a 3D model, including whether you may use it commercially, is set by Tripo\'s own licence terms, and those can differ by tier. We do not give you rights beyond what Tripo gives us. If you plan to ship a 3D model in a game or product, read Tripo\'s current terms first and ask us if anything is unclear.',
+        ],
+      },
+      {
+        title: 'What we cannot promise',
+        body: [
+          'AI output can be similar across users, and we give no promise of exclusivity, originality or non-infringement. In some countries, copyright protection for AI-generated images is limited or unclear, so the law where you live may give you fewer rights than ownership of a hand-made work would.',
+          'The Acceptable Use rules still apply to what you make and publish. In particular, do not use trademarked characters or brands, or real people, and do not present a creation as copied from someone else\'s work. You are responsible for how you use what you create.',
+          'Our image providers\' own terms also apply to what can be generated, as described in the Terms.',
+        ],
+      },
+      {
+        title: 'Knowing which prompt made which picture',
+        body: [
+          'Every image you create is saved to your History together with the prompt that made it, so you can always show how a piece was made.',
+        ],
+      },
+      {
+        title: 'The community gallery',
+        body: [
+          'If you publish a creation to the community gallery, you still own it. You allow us to display it there until you remove it. The prompts shown in the gallery are there so people can learn from them; the pictures themselves still belong to the people who made them, so do not reuse someone else\'s gallery picture.',
+        ],
+      },
+      { title: 'Questions', body: [`Licence questions: ${CONTACT_EMAIL}`] },
     ],
   },
   aup: {
