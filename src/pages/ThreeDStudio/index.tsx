@@ -23,7 +23,7 @@ const ModelViewer = lazy(() => import('@/components/ModelViewer'));
 
 export default function ThreeDStudioPage() {
   const [searchParams] = useSearchParams();
-  const initialImage = searchParams.get('imageUrl') || 'https://cdn.wegic.ai/assets/onepage/agent/images/1792935413853_0.png?imageMogr2/format/webp';
+  const initialImage = searchParams.get('imageUrl') || 'https://wdlsiufvaoefbapctusf.supabase.co/storage/v1/object/public/creations/site/art-1792935413853.webp';
   const initialPrompt = searchParams.get('prompt') || 'Gothic obsidian cyber-gargoyle with glowing cyan rune circuitry';
   const initialTitle = searchParams.get('title') || 'Gothic Obsidian Cyber-Gargoyle';
 
