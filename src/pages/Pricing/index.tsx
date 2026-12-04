@@ -57,8 +57,6 @@ export default function PricingPage() {
     void load();
   }, []);
 
-  const popularName = plans.length >= 3 ? plans[2].name : '';
-
   return (
     <div className="min-h-screen bg-[#08090C] text-[#E6E8EC]">
       <Navbar />
@@ -83,23 +81,12 @@ export default function PricingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {plans.map((plan) => {
               const isCurrent = usage?.plan === plan.name;
-              const popular = plan.name === popularName;
               const free = plan.price_cents === 0;
               return (
                 <div
                   key={plan.name}
-                  className={`relative rounded-2xl p-7 flex flex-col justify-between border ${
-                    popular
-                      ? 'bg-[#10131B] border-emerald-500/50 shadow-2xl shadow-emerald-500/10'
-                      : 'bg-[#0E1015] border-white/10'
-                  }`}
+                  className="relative rounded-2xl p-7 flex flex-col justify-between border bg-[#0E1015] border-white/10"
                 >
-                  {popular && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-500 text-black text-[11px] font-extrabold uppercase tracking-widest">
-                      MOST POPULAR
-                    </div>
-                  )}
-
                   <div>
                     <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-gray-200">{plan.name}</h3>
                     <div className="mt-4 flex items-baseline">
