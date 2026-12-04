@@ -204,7 +204,7 @@ export default function HomePage() {
                 {art.id.startsWith('community-') && (
                   <div className="absolute top-3 left-3 z-10 bg-emerald-500/90 text-black text-[9px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-md backdrop-blur-sm flex items-center gap-1">
                     <Sparkles className="w-2.5 h-2.5" />
-                    <span>Community</span>
+                    <span>Featured</span>
                   </div>
                 )}
 
@@ -277,7 +277,7 @@ export default function HomePage() {
               Dive into the Full Creator Archives
             </h3>
             <p className="text-xs text-gray-400 mt-1 max-w-lg">
-              Explore thousands of community creations, fantasy classes, cosmic sci-fi worlds, and anime character presets.
+              Browse featured creations, fantasy classes, cosmic sci-fi worlds, and anime character presets.
             </p>
           </div>
           <Link
@@ -379,7 +379,7 @@ export default function HomePage() {
               Start Creating Today
             </h3>
             <p className="text-xs sm:text-sm text-gray-300">
-              Join thousands of artists, storytellers, and worldbuilders pushing the boundaries of AI-generated art.
+              For artists, storytellers, and worldbuilders pushing the boundaries of AI-generated art.
             </p>
           </div>
 
