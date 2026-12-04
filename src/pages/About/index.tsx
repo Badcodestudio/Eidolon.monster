@@ -31,7 +31,7 @@ export default function AboutPage() {
               Global Pantheon Fidelity
             </h3>
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-              We reject the Western-centric baseline of typical generative models. Eidolon was specifically trained on Mayan, Aztec, Yoruba, Celtic, Norse, Slavic, and ancient Shinto archetypes to ensure cultural nuance and authentic iconography.
+              We look beyond the Western-centric defaults of typical generative tools. Eidolon's character lists and style presets draw on Mayan, Aztec, Celtic, Norse, Slavic, and Shinto traditions, so those figures are easy to find and describe with their own iconography.
             </p>
           </div>
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
               No Artistic Infantilization
             </h3>
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
-              Mature art deals with danger, mortality, seduction, chimerism, and grim-dark grit. As long as creation adheres to strict legal compliance, we never restrict visceral fantasy, gothic horror, or alternative aesthetics.
+              Mature art deals with danger, mortality, seduction, chimerism, and grim-dark grit. Within our content rules, we welcome visceral fantasy, gothic horror, and alternative aesthetics.
             </p>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function AboutPage() {
               Legal Boundary & Ethical Architecture
             </h4>
             <p className="text-xs text-gray-400 leading-relaxed">
-              We empower mature creative expression within lawful boundaries. fal.ai and our synthesis pipelines enforce standard content policies, while maintaining zero-tolerance guardrails against non-consensual imagery and unlawful material. Every generated seed is logged under sovereign user copyright.
+              We support mature creative expression within lawful boundaries. Prompts are checked automatically before anything is generated, and our image provider, fal.ai, runs its own safety check on the results. Requests involving minors, sexual content, real people, or trademarked characters are blocked. Every image you create is saved to your History together with the prompt that made it.
             </p>
           </div>
         </div>
