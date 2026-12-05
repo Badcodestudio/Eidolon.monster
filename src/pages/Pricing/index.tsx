@@ -4,6 +4,7 @@ import { Footer } from '@/components/Footer';
 import { Check, Shield, CheckCircle2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useUsage } from '@/lib/usage';
+import { MANAGE_SUBSCRIPTION_HREF, BILLING_PORTAL_URL } from '@/lib/legal';
 
 interface Plan {
   name: string;
@@ -124,10 +125,22 @@ export default function PricingPage() {
 
                   <div className="pt-8">
                     {isCurrent ? (
-                      <div className="w-full py-3 rounded-xl text-xs font-mono font-bold uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-center flex items-center justify-center gap-2">
-                        <CheckCircle2 className="w-4 h-4" />
-                        Your plan
-                      </div>
+                      <>
+                        <div className="w-full py-3 rounded-xl text-xs font-mono font-bold uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-center flex items-center justify-center gap-2">
+                          <CheckCircle2 className="w-4 h-4" />
+                          Your plan
+                        </div>
+                        {!free && (
+                          <a
+                            href={MANAGE_SUBSCRIPTION_HREF}
+                            target={BILLING_PORTAL_URL ? '_blank' : undefined}
+                            rel="noreferrer"
+                            className="mt-3 block w-full py-2.5 rounded-xl text-[11px] font-mono uppercase tracking-widest text-center text-gray-300 border border-white/15 hover:border-emerald-400/50 hover:text-white transition"
+                          >
+                            Manage or cancel subscription
+                          </a>
+                        )}
+                      </>
                     ) : free ? null : plan.stripe_buy_button_id && plan.stripe_publishable_key ? (
                       me ? (
                         <stripe-buy-button
@@ -149,6 +162,12 @@ export default function PricingPage() {
                       >
                         Payments opening soon
                       </button>
+                    )}
+                    {!free && (
+                      <p className="mt-3 text-[11px] leading-relaxed text-gray-400 text-center">
+                        Renews automatically every month at {formatPrice(plan.price_cents)} CAD until you cancel. Cancel anytime from
+                        Manage subscription on this page; you keep access until the end of the month you paid for.
+                      </p>
                     )}
                   </div>
                 </div>

@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { FileText, Lock, ShieldCheck, CreditCard, Scale, Award } from 'lucide-react';
-import { TERMS_VERSION, TERMS_DATE, CONTACT_EMAIL, OPERATOR } from '@/lib/legal';
+import { TERMS_VERSION, TERMS_DATE, CONTACT_EMAIL, OPERATOR, COPYRIGHT_AGENT } from '@/lib/legal';
 
 // DRAFT NOTE FOR THE OWNER: these texts are a careful first draft written from the fal.ai and Tripo terms.
 // Have a lawyer review them before you take real payments. Edit the constants in src/lib/legal.ts.
@@ -172,6 +172,14 @@ const CONTENT: Record<Tab, { heading: string; sections: Section[] }> = {
           `Report a creation: if you believe a creation made with Eidolon copies your artwork, your character, or your trademark, email ${CONTACT_EMAIL} with a link or description of the creation, what it copies, and how to reach you. We will review it and remove the creation if it should not be here.`,
         ],
       },
+      {
+        title: 'Copyright notices (DMCA)',
+        body: [
+          `Formal copyright notices go to our designated agent: ${COPYRIGHT_AGENT}, email ${CONTACT_EMAIL}.`,
+          'A notice should include: your name, address, phone number and email; the work you say is copied; a link to where the material appears on Eidolon; a statement that you believe in good faith the use is not authorised by the copyright owner, its agent or the law; a statement that the information in the notice is accurate and, under penalty of perjury, that you are the owner or are authorised to act for the owner; and your physical or electronic signature.',
+          'If something of yours was removed after a notice and you believe that was a mistake, you can send a counter-notice to the same agent. We close the accounts of users who repeatedly infringe.',
+        ],
+      },
     ],
   },
   privacy: {
@@ -234,7 +242,7 @@ const CONTENT: Record<Tab, { heading: string; sections: Section[] }> = {
       {
         title: 'Subscriptions',
         body: [
-          'Paid plans renew automatically each month until cancelled. You can cancel at any time and keep access until the end of the paid period. All prices are in Canadian dollars (CAD). Prices are shown before you pay and taxes may be added where required. If your card is in another currency, your bank or Stripe converts the amount.',
+          `Paid plans renew automatically each month until cancelled. You can cancel at any time, from Manage subscription on the Pricing page or by emailing ${CONTACT_EMAIL}, and keep access until the end of the paid period. All prices are in Canadian dollars (CAD). Prices are shown before you pay and taxes may be added where required. If your card is in another currency, your bank or Stripe converts the amount.`,
         ],
       },
       {
