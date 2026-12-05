@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer';
 import { supabase } from '@/lib/supabase';
 import { invokeFunction } from '@/lib/api';
 import { UsageBadge } from '@/components/UsageBadge';
+import { StlButton } from '@/components/StlButton';
 import { loadUsage, notifyUsageChanged } from '@/lib/usage';
 import {
   Box,
@@ -519,10 +520,10 @@ export default function ThreeDStudioPage() {
             <div className="p-4 border-t border-white/10 bg-[#0B0D13] flex flex-wrap items-center justify-between gap-3 z-10">
               <div className="flex items-center gap-2 text-xs font-mono text-gray-400">
                 <FileCode className="w-4 h-4 text-blue-400" />
-                <span>Export: .GLB</span>
+                <span>Export: .GLB / .STL</span>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {generatedModel?.modelUrl ? (
                   <a
                     href={generatedModel.modelUrl}
@@ -534,6 +535,13 @@ export default function ThreeDStudioPage() {
                     <Download className="w-3.5 h-3.5" />
                     <span>Download .GLB Mesh</span>
                   </a>
+                ) : null}
+                {generatedModel?.modelUrl ? (
+                  <StlButton
+                    modelUrl={generatedModel.modelUrl}
+                    fileName="model.stl"
+                    className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider transition flex items-center gap-1.5 disabled:opacity-60"
+                  />
                 ) : (
                   <button
                     type="button"
@@ -562,7 +570,7 @@ export default function ThreeDStudioPage() {
             <div>
               <h2 className="text-xl font-bold text-white font-sans">Your 3D Models</h2>
               <p className="text-xs text-gray-400 mt-0.5">
-                Everything you've built here is kept. Open one in the viewer or download the .GLB file.
+                Everything you've built here is kept. Open one in the viewer or download it as .GLB or .STL.
               </p>
             </div>
             <span className="text-xs font-mono text-blue-400">{myModels.length} saved</span>
@@ -626,10 +634,10 @@ export default function ThreeDStudioPage() {
                           {new Date(m.created_at).toLocaleDateString()}
                         </span>
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex flex-wrap gap-2">
                         <Link
                           to={`/3d-view/${m.id}`}
-                          className="flex-1 py-1.5 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-200 text-[11px] font-semibold transition flex items-center justify-center gap-1"
+                          className="flex-1 min-w-[44%] py-1.5 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-200 text-[11px] font-semibold transition flex items-center justify-center gap-1"
                         >
                           <RotateCw className="w-3.5 h-3.5" />
                           <span>Turntable</span>
@@ -647,7 +655,7 @@ export default function ThreeDStudioPage() {
                             });
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="flex-1 py-1.5 rounded-lg bg-white/5 hover:bg-blue-500/20 text-gray-200 hover:text-blue-300 text-[11px] font-semibold transition flex items-center justify-center gap-1"
+                          className="flex-1 min-w-[44%] py-1.5 rounded-lg bg-white/5 hover:bg-blue-500/20 text-gray-200 hover:text-blue-300 text-[11px] font-semibold transition flex items-center justify-center gap-1"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           <span>View</span>
@@ -655,11 +663,17 @@ export default function ThreeDStudioPage() {
                         <a
                           href={m.result_url}
                           download="model.glb"
-                          className="flex-1 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 text-[11px] font-semibold transition flex items-center justify-center gap-1"
+                          className="flex-1 min-w-[44%] py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 text-[11px] font-semibold transition flex items-center justify-center gap-1"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>.GLB</span>
                         </a>
+                        <StlButton
+                          modelUrl={m.result_url}
+                          label=".STL"
+                          fileName="model.stl"
+                          className="flex-1 min-w-[44%] py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-200 text-[11px] font-semibold transition flex items-center justify-center gap-1 disabled:opacity-60"
+                        />
                       </div>
                     </div>
                   </div>
