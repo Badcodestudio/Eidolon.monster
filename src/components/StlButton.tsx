@@ -11,6 +11,8 @@ interface Props {
 }
 
 const PRESETS = [50, 75, 100, 150, 200];
+const MIN_MM = 5;
+const MAX_MM = 1000;
 const BASES: { id: StlBase; name: string; note: string }[] = [
   { id: 'none', name: 'No base', note: 'Just the model' },
   { id: 'round', name: 'Round base', note: 'A flat disc under it' },
@@ -20,12 +22,17 @@ const BASES: { id: StlBase; name: string; note: string }[] = [
 // Opens a small options window (print size + base), then makes the .STL in the browser from the saved GLB.
 export function StlButton({ modelUrl, className, label = 'Download .STL', fileName = 'model.stl' }: Props) {
   const [open, setOpen] = useState(false);
-  const [height, setHeight] = useState<number>(DEFAULT_STL_OPTIONS.heightMm);
+  // Kept as text so the box can be cleared and retyped freely.
+  const [heightText, setHeightText] = useState<string>(String(DEFAULT_STL_OPTIONS.heightMm));
   const [base, setBase] = useState<StlBase>(DEFAULT_STL_OPTIONS.base);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  const height = Number(heightText);
+  const valid = isFinite(height) && height >= MIN_MM && height <= MAX_MM;
+
   const run = async () => {
+    if (!valid) return;
     setBusy(true);
     setFailed(false);
     try {
@@ -40,7 +47,7 @@ export function StlButton({ modelUrl, className, label = 'Download .STL', fileNa
     }
   };
 
-  const thick = baseThicknessMm(height);
+  const thick = valid ? baseThicknessMm(height) : 0;
 
   return (
     <>
@@ -73,7 +80,7 @@ export function StlButton({ modelUrl, className, label = 'Download .STL', fileNa
                     <button
                       key={p}
                       type="button"
-                      onClick={() => setHeight(p)}
+                      onClick={() => setHeightText(String(p))}
                       className={`px-4 py-2.5 rounded-xl text-base font-semibold ${height === p ? 'bg-blue-500 text-white' : 'bg-white/10 text-gray-200'}`}
                     >
                       {p}
@@ -81,14 +88,18 @@ export function StlButton({ modelUrl, className, label = 'Download .STL', fileNa
                   ))}
                 </div>
                 <input
-                  type="number"
-                  min={5}
-                  max={1000}
-                  value={height}
-                  onChange={(e) => setHeight(Number(e.target.value))}
+                  type="text"
+                  inputMode="decimal"
+                  value={heightText}
+                  onChange={(e) => setHeightText(e.target.value.replace(/[^0-9.]/g, '').slice(0, 7))}
+                  placeholder="Type a height in mm"
                   className="w-full bg-[#141720] border border-white/10 rounded-xl px-4 py-3 text-lg text-white focus:outline-none focus:border-blue-400"
                 />
-                <p className="text-sm text-gray-400">{(height / 25.4).toFixed(1)} inches tall. Width and depth scale to match.</p>
+                {valid ? (
+                  <p className="text-sm text-gray-400">{(height / 25.4).toFixed(1)} inches tall. Width and depth scale to match.</p>
+                ) : (
+                  <p className="text-sm text-amber-300">Enter a height between {MIN_MM} and {MAX_MM} mm.</p>
+                )}
               </div>
 
               <div className="space-y-3">
@@ -106,7 +117,7 @@ export function StlButton({ modelUrl, className, label = 'Download .STL', fileNa
                     </button>
                   ))}
                 </div>
-                {base !== 'none' && <p className="text-sm text-gray-400">The base adds about {thick} mm under the model and is joined to it.</p>}
+                {base !== 'none' && valid && <p className="text-sm text-gray-400">The base adds about {thick} mm under the model and is joined to it.</p>}
               </div>
 
               <p className="text-sm text-gray-400 leading-relaxed">
@@ -118,7 +129,7 @@ export function StlButton({ modelUrl, className, label = 'Download .STL', fileNa
               <button
                 type="button"
                 onClick={run}
-                disabled={busy}
+                disabled={busy || !valid}
                 className="w-full py-4 rounded-xl bg-blue-500 hover:bg-blue-400 disabled:opacity-60 text-white font-extrabold text-base uppercase tracking-wider flex items-center justify-center gap-2"
               >
                 <Download className="w-5 h-5" />
