@@ -4,6 +4,7 @@ import {
   Sparkles,
   Image,
   Box,
+  Layers,
   Compass,
   History,
   Film,
@@ -81,6 +82,16 @@ export const SidebarDrawer: React.FC<SidebarDrawerProps> = ({
       action: () => {
         onClose();
         navigate('/3d-models');
+      },
+    },
+    {
+      id: 'tarot',
+      label: 'Tarot Cards',
+      icon: Layers,
+      badge: 'New',
+      action: () => {
+        onClose();
+        navigate('/tarot');
       },
     },
     {

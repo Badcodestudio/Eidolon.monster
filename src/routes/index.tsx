@@ -10,6 +10,7 @@ import AdminPage from '@/pages/Admin/index';
 import GalleryPage from '@/pages/Gallery/index';
 import ThreeDStudioPage from '@/pages/ThreeDStudio/index';
 import ModelViewPage from '@/pages/ModelView/index';
+import TarotPage from '@/pages/Tarot/index';
 import NotFoundPage from '@/pages/NotFound/index';
 import Layout from '@/components/Layout';
 
@@ -37,6 +38,10 @@ export const router = createBrowserRouter([
       {
         path: '/3d-models',
         element: <ThreeDStudioPage />,
+      },
+      {
+        path: '/tarot',
+        element: <TarotPage />,
       },
       {
         path: '/3d-view/:id',
