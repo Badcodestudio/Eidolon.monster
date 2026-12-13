@@ -137,6 +137,10 @@ export default function ThreeDStudioPage() {
       });
       const taskId = start.task_id;
       if (!taskId) throw new Error('The 3D studio did not accept the request.');
+      if (inputMode === 'image' && imageUrl) {
+        // Best effort: remember which gallery picture this model came from. A failure here changes nothing.
+        void invokeFunction('gallery', { action: 'link_model', task_id: taskId, image_url: imageUrl }).catch(() => undefined);
+      }
 
       setTripoStatus('Generating 3D geometry & PBR texture maps...');
 

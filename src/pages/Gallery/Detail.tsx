@@ -6,14 +6,20 @@ import { GeneratorModal } from '@/components/GeneratorModal';
 import { supabase } from '@/lib/supabase';
 import {
   CATEGORIES,
+  Collection,
   Creation,
+  LinkedModel,
   categoryLabel,
   downloadImage,
+  fetchCollections,
   fetchCreation,
+  fetchLinkedModels,
+  fetchVariants,
   formatDate,
   make3dUrl,
   parseTags,
   setArchived,
+  setCollection,
   shareCreation,
   unshareCreation,
   updateCreation,
@@ -47,6 +53,9 @@ export default function GalleryDetailPage() {
   const [notice, setNotice] = useState('');
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
   const [generatorPrompt, setGeneratorPrompt] = useState('');
+  const [variants, setVariants] = useState<Creation[]>([]);
+  const [models, setModels] = useState<LinkedModel[]>([]);
+  const [collections, setCollections] = useState<Collection[]>([]);
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => setSignedIn(!!data.session));
@@ -93,6 +102,36 @@ export default function GalleryDetailPage() {
       cancelled = true;
     };
   }, [id, signedIn]);
+
+  // Related pieces: other pictures from the same prompt, 3D models made from this one, and the person's collections.
+  const pieceId = c?.id;
+  const pieceBatch = c?.batchId ?? null;
+  useEffect(() => {
+    if (!pieceId) return;
+    let cancelled = false;
+    setVariants([]);
+    setModels([]);
+    if (pieceBatch) {
+      fetchVariants(pieceBatch)
+        .then((v) => {
+          if (!cancelled) setVariants(v);
+        })
+        .catch(() => undefined);
+    }
+    fetchLinkedModels(pieceId)
+      .then((m) => {
+        if (!cancelled) setModels(m);
+      })
+      .catch(() => undefined);
+    fetchCollections()
+      .then((cs) => {
+        if (!cancelled) setCollections(cs);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [pieceId, pieceBatch]);
 
   const flash = (msg: string) => {
     setNotice(msg);
@@ -243,7 +282,7 @@ export default function GalleryDetailPage() {
                 >
                   Use prompt
                 </button>
-                {!c.archived && (c.shared || !c.removedByAdmin) && (
+                {!c.archived && c.sourceKind !== 'uploaded' && (c.shared || !c.removedByAdmin) && (
                   <button
                     disabled={busy}
                     onClick={() => void shareToggle()}
@@ -264,11 +303,74 @@ export default function GalleryDetailPage() {
                 <p className="text-base text-gray-400">This piece was removed from Community and cannot be shared again.</p>
               )}
 
+              <label className="block space-y-1 text-base text-gray-300">
+                <span>Collection</span>
+                <select
+                  value={c.collectionId ?? ''}
+                  disabled={busy}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    void run(v ? 'Added to collection.' : 'Removed from collection.', () => setCollection(c.id, v ? Number(v) : null));
+                  }}
+                  className={FIELD}
+                >
+                  <option value="">None</option>
+                  {collections.map((col) => (
+                    <option key={col.id} value={col.id}>
+                      {col.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              {variants.length > 1 && (
+                <div className="space-y-2">
+                  <h3 className="text-lg font-bold text-white">Variants from the same prompt ({variants.length})</h3>
+                  <div className="grid grid-cols-4 gap-2">
+                    {variants.map((v) => (
+                      <Link
+                        key={v.id}
+                        to={`/gallery/${v.id}`}
+                        className={`block rounded-xl overflow-hidden border-2 ${v.id === c.id ? 'border-emerald-400' : 'border-white/10'}`}
+                        aria-label={`Open ${v.title}`}
+                      >
+                        <img src={v.imageUrl} alt={v.title} loading="lazy" className="w-full h-auto block bg-[#10131B]" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <h3 className="text-lg font-bold text-white">3D models from this picture</h3>
+                {models.length === 0 ? (
+                  <p className="text-base text-gray-400">None yet. Tap "Make 3D model" above.</p>
+                ) : (
+                  <div className="space-y-2">
+                    {models.map((m) => (
+                      <Link
+                        key={m.id}
+                        to={`/3d-view/${m.id}`}
+                        className="flex items-center gap-3 rounded-xl bg-[#0E1015] border border-white/10 p-3 min-h-[56px]"
+                      >
+                        {m.previewUrl && <img src={m.previewUrl} alt="" className="w-14 h-14 rounded-lg object-cover bg-[#10131B]" />}
+                        <span className="flex-1 text-base text-white">
+                          {formatDate(m.createdAt)} · {m.quality === 'high' ? 'High detail' : 'Standard'}
+                          {m.status !== 'done' ? ' · in progress' : ''}
+                        </span>
+                        <span className="text-base text-emerald-300">Open</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+                <p className="text-sm text-gray-500">Only models made from now on are linked to their picture.</p>
+              </div>
+
               <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-base">
                 <dt className="text-gray-400">Created</dt>
                 <dd className="text-white">{formatDate(c.createdAt)}</dd>
                 <dt className="text-gray-400">Quality</dt>
-                <dd className="text-white">{c.quality === 'high' ? 'High' : 'Standard'}</dd>
+                <dd className="text-white">{c.sourceKind === 'uploaded' ? 'Not applicable' : c.quality === 'high' ? 'High' : 'Standard'}</dd>
                 <dt className="text-gray-400">Source</dt>
                 <dd className="text-white">
                   {c.sourceKind === 'uploaded' ? 'Uploaded' : c.sourceKind === 'variation' ? 'Variation' : 'Generated here'}
