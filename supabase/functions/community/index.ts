@@ -80,10 +80,11 @@ Deno.serve(async (req) => {
     const originalUrl = String(body.original_url ?? "");
     const title = String(body.title ?? "").trim().slice(0, 80);
     if (!originalUrl) return json({ error: "Missing image." }, 400);
-    const { data: row } = await admin.from("generations").select("id,removed_by_admin,shared")
+    const { data: row } = await admin.from("generations").select("id,removed_by_admin,shared,source_kind")
       .eq("user_id", userId).eq("kind", "image").eq("blocked", false).eq("result_url", originalUrl)
       .order("created_at", { ascending: false }).limit(1).maybeSingle();
     if (!row) return json({ error: "Image not found. Only pictures you made here can be shared." }, 404);
+    if (row.source_kind === "uploaded") return json({ error: "Pictures you add from outside can't be shared to Community. Only pictures made here can." }, 403);
     if (row.removed_by_admin) return json({ error: "This piece was removed from the community and can't be shared again." }, 403);
     if (row.shared) return json({ ok: true, id: row.id });
     const { error } = await admin.from("generations")
