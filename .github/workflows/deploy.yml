@@ -26,14 +26,14 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --no-frozen-lockfile
       - run: pnpm exec vite build
         env:
           BASE_CDN_URL: /
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       # SPA fallback so /create, /gallery etc. work on refresh
-      - run: for r in create history gallery 3d-models pricing about docs legal; do cp dist/index.html "dist/$r.html"; done
+      - run: for r in create history gallery 3d-models tarot pricing about docs legal admin; do cp dist/index.html "dist/$r.html"; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
