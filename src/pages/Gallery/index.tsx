@@ -8,20 +8,24 @@ import { invokeFunction } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import {
   CATEGORIES,
+  Collection,
   Creation,
   EMPTY_FILTERS,
   GalleryFilters,
   PAGE_SIZE,
   categoryLabel,
   downloadImage,
+  fetchCollections,
   fetchCreations,
   formatDate,
   make3dUrl,
   setArchived,
+  setCollection,
   shareCreation,
   unshareCreation,
   updateCreation,
 } from '@/lib/gallery';
+import { AddImageDialog, CollectionsDialog, PickCollectionDialog } from './Dialogs';
 import { Sparkles, Heart, History, MoreVertical, Flag, Trash2, Search, SlidersHorizontal } from 'lucide-react';
 
 type Tab = 'mine' | 'community' | 'featured';
@@ -229,6 +233,19 @@ function MyGallery({
   const [menuFor, setMenuFor] = useState<Creation | null>(null);
   const [busy, setBusy] = useState(false);
   const [reload, setReload] = useState(0);
+  const [collections, setCollections] = useState<Collection[]>([]);
+  const [capped, setCapped] = useState(false);
+  const [dialog, setDialog] = useState<'add' | 'collections' | null>(null);
+  const [pickFor, setPickFor] = useState<Creation | null>(null);
+
+  const loadCollections = () => {
+    fetchCollections()
+      .then(setCollections)
+      .catch(() => setCollections([]));
+  };
+  useEffect(() => {
+    loadCollections();
+  }, [reloadSignal]);
 
   // Search waits a moment after typing, and always goes back to page 1.
   useEffect(() => {
@@ -246,6 +263,7 @@ function MyGallery({
         if (cancelled) return;
         setItems(r.items);
         setTotal(r.total);
+        setCapped(r.capped === true);
         setError('');
       })
       .catch((e) => {
@@ -278,6 +296,10 @@ function MyGallery({
     !!filters.shared ||
     filters.favorites ||
     filters.archived ||
+    !!filters.collection ||
+    !!filters.source ||
+    !!filters.has3d ||
+    filters.group ||
     !!filters.from ||
     !!filters.to;
 
@@ -322,8 +344,15 @@ function MyGallery({
       },
       { label: 'Make 3D model', onClick: () => navigate(make3dUrl(c.imageUrl, c.prompt, c.title)) },
       {
+        label: c.collectionId ? 'Change collection' : 'Add to collection',
+        onClick: () => {
+          setMenuFor(null);
+          setPickFor(c);
+        },
+      },
+      {
         label: 'Share to Community',
-        show: !c.archived && !c.shared && !c.removedByAdmin,
+        show: !c.archived && !c.shared && !c.removedByAdmin && c.sourceKind !== 'uploaded',
         onClick: () => {
           if (!window.confirm('Share this image and its prompt in the public Community tab?')) return;
           void run('Shared to Community.', () => shareCreation(c));
@@ -390,6 +419,15 @@ function MyGallery({
         </button>
       </div>
 
+      <div className="flex flex-wrap gap-3 pt-3">
+        <button onClick={() => setDialog('add')} className={`${BTN} bg-emerald-500 hover:bg-emerald-400 text-black`}>
+          Add image
+        </button>
+        <button onClick={() => setDialog('collections')} className={`${BTN} bg-[#141722] border border-white/10 text-white`}>
+          Collections
+        </button>
+      </div>
+
       {showFilters && (
         <div className="mt-4 p-4 rounded-2xl bg-[#0E1015] border border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <label className="space-y-1 text-base text-gray-300">
@@ -429,6 +467,42 @@ function MyGallery({
             </select>
           </label>
           <label className="space-y-1 text-base text-gray-300">
+            <span>Collection</span>
+            <select value={filters.collection} onChange={(e) => change({ collection: e.target.value })} className={SELECT}>
+              <option value="">Any</option>
+              <option value="none">Not in a collection</option>
+              {collections.map((c) => (
+                <option key={c.id} value={String(c.id)}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="space-y-1 text-base text-gray-300">
+            <span>Source</span>
+            <select
+              value={filters.source}
+              onChange={(e) => change({ source: e.target.value as GalleryFilters['source'] })}
+              className={SELECT}
+            >
+              <option value="">Any</option>
+              <option value="generated">Made here</option>
+              <option value="uploaded">Added by me</option>
+            </select>
+          </label>
+          <label className="space-y-1 text-base text-gray-300">
+            <span>3D model</span>
+            <select
+              value={filters.has3d}
+              onChange={(e) => change({ has3d: e.target.value as GalleryFilters['has3d'] })}
+              className={SELECT}
+            >
+              <option value="">Any</option>
+              <option value="yes">Has a 3D model</option>
+              <option value="no">No 3D model yet</option>
+            </select>
+          </label>
+          <label className="space-y-1 text-base text-gray-300">
             <span>Tag</span>
             <input value={filters.tag} onChange={(e) => change({ tag: e.target.value })} placeholder="one tag" className={SELECT} />
           </label>
@@ -439,6 +513,15 @@ function MyGallery({
           <label className="space-y-1 text-base text-gray-300">
             <span>To date</span>
             <input type="date" value={filters.to} onChange={(e) => change({ to: e.target.value })} className={SELECT} />
+          </label>
+          <label className="flex items-center gap-3 text-base text-gray-200 min-h-[48px]">
+            <input
+              type="checkbox"
+              checked={filters.group}
+              onChange={(e) => change({ group: e.target.checked })}
+              className="w-6 h-6 accent-emerald-500"
+            />
+            <span>Group variants (same prompt)</span>
           </label>
           <label className="flex items-center gap-3 text-base text-gray-200 min-h-[48px]">
             <input
@@ -477,6 +560,10 @@ function MyGallery({
         )}
       </div>
 
+      {filters.group && capped && (
+        <p className="mt-3 text-base text-amber-200">Grouping covers your newest 1000 matching pictures.</p>
+      )}
+
       {error && (
         <p className="mt-4 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-200 text-base">{error}</p>
       )}
@@ -512,13 +599,16 @@ function MyGallery({
                   <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-black text-sm font-bold">Shared</span>
                 )}
                 {c.favorite && <span className="px-2.5 py-1 rounded-full bg-amber-400 text-black text-sm font-bold">★</span>}
+                {c.variantCount > 1 && (
+                  <span className="px-2.5 py-1 rounded-full bg-black/80 text-white text-sm font-bold">{c.variantCount} variants</span>
+                )}
               </div>
             </button>
             <div className="p-3 flex items-start gap-2">
               <div className="flex-1 min-w-0">
                 <p className="text-base font-semibold text-white line-clamp-2 break-words">{c.title}</p>
                 <p className="text-sm text-gray-400 mt-1">
-                  {formatDate(c.createdAt)} · {c.quality === 'high' ? 'High' : 'Standard'}
+                  {formatDate(c.createdAt)} · {c.sourceKind === 'uploaded' ? 'Added' : c.quality === 'high' ? 'High' : 'Standard'}
                   {!c.shared ? ' · Private' : ''}
                 </p>
                 <p className="text-sm text-gray-500">{categoryLabel(c.category)}</p>
@@ -555,6 +645,45 @@ function MyGallery({
             Next
           </button>
         </div>
+      )}
+
+      {dialog === 'add' && (
+        <AddImageDialog
+          onClose={() => setDialog(null)}
+          onDone={(id) => {
+            setDialog(null);
+            flash('Picture added to My Gallery.');
+            setReload((n) => n + 1);
+            navigate(`/gallery/${id}`);
+          }}
+        />
+      )}
+      {dialog === 'collections' && (
+        <CollectionsDialog
+          collections={collections}
+          flash={flash}
+          onChanged={() => {
+            loadCollections();
+            setReload((n) => n + 1);
+          }}
+          onClose={() => setDialog(null)}
+        />
+      )}
+      {pickFor && (
+        <PickCollectionDialog
+          collections={collections}
+          current={pickFor.collectionId}
+          onClose={() => setPickFor(null)}
+          onManage={() => {
+            setPickFor(null);
+            setDialog('collections');
+          }}
+          onPick={(cid) => {
+            const pic = pickFor;
+            setPickFor(null);
+            void run(cid === null ? 'Removed from collection.' : 'Added to collection.', () => setCollection(pic.id, cid));
+          }}
+        />
       )}
 
       {menuFor && (
