@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowUpRight, Heart, Check, Sparkles, Box } from 'lucide-react';
+import { ArrowUpRight, Check, Sparkles, Box } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -11,7 +11,6 @@ export default function HomePage() {
   const navigate = useNavigate();
   const [isGeneratorOpen, setIsGeneratorOpen] = useState(false);
   const [activePrompt, setActivePrompt] = useState<string>('');
-  const [likesMap, setLikesMap] = useState<Record<string, number>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [allArtworks, setAllArtworks] = useState<Artwork[]>(() => getAllGalleryArtworks());
 
@@ -24,14 +23,6 @@ export default function HomePage() {
 
     return () => window.removeEventListener('eidolon_gallery_updated', handleGalleryUpdate);
   }, []);
-
-  const handleLike = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    setLikesMap((prev) => ({
-      ...prev,
-      [id]: (prev[id] || 0) + 1,
-    }));
-  };
 
   const handleCopyPrompt = (id: string, promptText: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -183,7 +174,7 @@ export default function HomePage() {
               to="/gallery"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-gray-200 text-black font-extrabold text-xs uppercase tracking-wider transition shadow-lg shadow-white/5"
             >
-              <span>Explore Full Gallery ({allArtworks.length})</span>
+              <span>Explore the Gallery</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
@@ -192,7 +183,6 @@ export default function HomePage() {
         {/* Clean 4-card spotlight grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-10">
           {allArtworks.slice(0, 4).map((art) => {
-            const currentLikes = art.likes + (likesMap[art.id] || 0);
             const isCopied = copiedId === art.id;
 
             return (
@@ -227,14 +217,7 @@ export default function HomePage() {
                   </p>
 
                   <div className="flex items-center justify-between pt-3 mt-3 border-t border-white/15">
-                    <button
-                      onClick={(e) => handleLike(art.id, e)}
-                      className="flex items-center space-x-1.5 text-xs text-gray-300 hover:text-red-400 transition"
-                      aria-label="Like artwork"
-                    >
-                      <Heart className="w-3.5 h-3.5 fill-current text-red-500/80" />
-                      <span>{currentLikes}</span>
-                    </button>
+                    <span className="text-xs text-gray-300">Featured by Eidolon</span>
 
                     <div className="flex items-center gap-1.5">
                       <button
