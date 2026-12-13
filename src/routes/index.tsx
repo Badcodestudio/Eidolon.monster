@@ -8,6 +8,7 @@ import DocsPage from '@/pages/Docs/index';
 import LegalPage from '@/pages/Legal/index';
 import AdminPage from '@/pages/Admin/index';
 import GalleryPage from '@/pages/Gallery/index';
+import GalleryDetailPage from '@/pages/Gallery/Detail';
 import ThreeDStudioPage from '@/pages/ThreeDStudio/index';
 import ModelViewPage from '@/pages/ModelView/index';
 import TarotPage from '@/pages/Tarot/index';
@@ -34,6 +35,10 @@ export const router = createBrowserRouter([
       {
         path: '/gallery',
         element: <GalleryPage />,
+      },
+      {
+        path: '/gallery/:id',
+        element: <GalleryDetailPage />,
       },
       {
         path: '/3d-models',
