@@ -65,7 +65,7 @@ export default function HomePage() {
                 <span className="italic text-gray-300">ei·do·lon /ˈaɪdələn/ : phantom spirit, phantom double, apparition</span>
               </div>
               <h1 className="text-5xl sm:text-7xl font-bold tracking-tight text-white leading-[1.08] font-sans">
-                Boundless<br />Imagination.
+                Create characters.<br />Turn them into 3D.
               </h1>
             </div>
 
@@ -76,7 +76,7 @@ export default function HomePage() {
 
             {/* Paragraph body matching reference */}
             <p className="text-sm sm:text-base text-gray-300/90 leading-relaxed font-normal max-w-lg">
-              Eidolon.monster is the high-fidelity AI character generation platform for mature creators, concept artists, and worldbuilders. Explore myth, fantasy, sci-fi, anime, and dark aesthetics in masterwork detail.
+              Eidolon.monster is the AI character studio for mature creators, concept artists, and worldbuilders. Create myth, fantasy, sci-fi, anime, and dark art in masterwork detail, then turn any piece into a 3D model.
             </p>
 
             {/* CTA button matching reference */}
@@ -88,36 +88,6 @@ export default function HomePage() {
                 <span>START GENERATING</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
-            </div>
-
-            {/* Trust Laurel Badges reproducing reference badges */}
-            <div className="pt-10 flex flex-wrap items-center gap-8 text-gray-400">
-              {/* Badge 1 */}
-              <div className="flex items-center space-x-2">
-                <span className="text-lg opacity-70">🌿</span>
-                <div className="text-[10px] font-bold tracking-widest uppercase leading-tight text-gray-300">
-                  AI<br />RENDER<br />ENGINE
-                </div>
-                <span className="text-lg opacity-70 scale-x-[-1]">🌿</span>
-              </div>
-
-              {/* Badge 2 */}
-              <div className="flex items-center space-x-2">
-                <span className="text-lg opacity-70">🌿</span>
-                <div className="text-[10px] font-bold tracking-widest uppercase leading-tight text-gray-300">
-                  PARAMETRIC<br />CREATIVE<br />MASTERY
-                </div>
-                <span className="text-lg opacity-70 scale-x-[-1]">🌿</span>
-              </div>
-
-              {/* Badge 3 */}
-              <div className="flex items-center space-x-2">
-                <span className="text-lg opacity-70">🌿</span>
-                <div className="text-[10px] font-bold tracking-widest uppercase leading-tight text-gray-300">
-                  BUILT FOR<br />PROFESSIONAL<br />CREATORS
-                </div>
-                <span className="text-lg opacity-70 scale-x-[-1]">🌿</span>
-              </div>
             </div>
           </div>
         </div>
